@@ -13,9 +13,9 @@
 ***
 
 
-== Install Guide ==
+## Install Guide
 
-{{Point here|[[File:Software-installation.png|48px|link={{FULLPAGENAME}}/InstallGuide|Install Guide]]|The [[{{FULLPAGENAME}}/InstallGuide|Install Guide]] provides step-by-step instructions for downloading and installing Aeon, as well as post-installation instructions.}}
+The [Install Guide](https://github.com/AeonDesktop/Project/wiki/Install-Guide) provides step-by-step instructions for downloading and installing Aeon, as well as post-installation instructions.
 
 == Installing Software ==
 
