@@ -5,10 +5,10 @@
 ***
 **[Aeon](https://aeondesktop.org)** is a desktop operating system you don't have to worry about.
 
-; Focused: Designed to provide a low-maintenance, minimal desktop experience, with little configuration.
-; Fast: Doesn't ship with baggage that slows it down.
-; Always up-to-date: Updates install automatically, without impacting the running system. They take effect on next reboot, which occurs when you decide.
-; Resilient: In case of trouble, the system automatically rolls back to its last working state.
+* **Focused:** Designed to provide a low-maintenance, minimal desktop experience, with little configuration.
+* **Fast:** Doesn't ship with baggage that slows it down.
+* **Always up-to-date:** Updates install automatically, without impacting the running system. They take effect on next reboot, which occurs when you decide.
+* **Resilient:** In case of trouble, the system automatically rolls back to its last working state.
 
 ***
 
