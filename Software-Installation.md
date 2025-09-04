@@ -38,7 +38,7 @@ In most situations, [user Distrobox](https://github.com/AeonDesktop/Project/wiki
 
 ## Transactional Update
 
-NOTE: Aeon's underlying OS is deliberately minimal and **not intended to be modified. Modifying it is unsupported**, and if you choose to do so, you will **not** receive any support.
+NOTE: Aeon's underlying OS is deliberately minimal and <u>**not intended to be modified. Modifying it is unsupported**</u>, and if you choose to do so, you will <u>**not**</u> receive any support.
 
 If necessary, you can modify the underlying OS to install drivers, kernel modules, or certain VPN services.
 
@@ -83,7 +83,7 @@ user $ sudo journalctl -u transactional-update.service -f
 
 Each `transactional-update` command creates a separate, self-contained snapshot that includes the changes requested from the previously ran `transactional-update` command.
 
-**New snapshots are based on last known good/booted snapshot**.
+<u>**New snapshots are based on last known good/booted snapshot**</u>.
 
 If you run multiple commands before rebooting, only the snapshot from the final command will take effect.
 
