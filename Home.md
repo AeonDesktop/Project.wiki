@@ -1,8 +1,3 @@
-{{Point here|[[Image:Aeon-inline.svg|175px|link=]]|
-<big><big><big><big><big>Portal[[Category:Portals|{{PAGENAME}}]]</big></big></big></big>
-}}
-
-***
 **[Aeon](https://aeondesktop.org)** is a desktop operating system you don't have to worry about.
 
 * **Focused:** Designed to provide a low-maintenance, minimal desktop experience, with little configuration.
@@ -12,35 +7,36 @@
 
 ***
 
-
 ## [Install Guide](https://github.com/AeonDesktop/Project/wiki/Install-Guide)
 
 The install guide provides step-by-step instructions for downloading and installing Aeon, as well as post-installation instructions.
 
-== Installing Software ==
+## [Installing Software](https://github.com/AeonDesktop/Project/wiki/Software-Installation)
 
-{{Point here|[[File:Icon-package.png|48px|link={{FULLPAGENAME}}/SoftwareInstall|Installing Software]]|The [[{{FULLPAGENAME}}/SoftwareInstall|Software Installation]] page explains how to install software in the recommended installation order.}}
+The software installation page explains how to install software in the recommended installation order.
 
-== Encryption ==
+## [Encryption](https://github.com/AeonDesktop/Project/wiki/Encryption)
 
-{{Point here|[[File:Icon-security.png|48px|link={{FULLPAGENAME}}/Encryption|Encryption]]|The [[{{FULLPAGENAME}}/Encryption|Encryption]] page explains how full disk encryption on Aeon is configured for default and fallback modes, and how they protect your data and system integrity.}}
+The encryption page explains how full disk encryption on Aeon is configured for default and fallback modes, and how they protect your data and system integrity.
 
-== Advanced Encryption ==
+## [Advanced Encryption](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption)
 
-{{Point here|[[File:Icon-security.png|48px|link={{FULLPAGENAME}}/Encryption/Advanced|Advanced Encryption]]|The [[{{FULLPAGENAME}}/Encryption/Advanced|Advanced Encryption]] page includes information for re-enrolling the TPM2, adding and removing passphrases, recovery keys and FIDO2 tokens.}}
+The advanced encryption page includes information for re-enrolling the TPM2, adding and removing passphrases, recovery keys and FIDO2 tokens.
 
-== Troubleshooting ==
+## [Troubleshooting](https://github.com/AeonDesktop/Project/wiki/Troubleshooting)
 
-{{Point here|[[File:Troubleshooting.png|48px|link={{FULLPAGENAME}}/Troubleshooting|Troubleshooting]]|The [[{{FULLPAGENAME}}/Troubleshooting|Troubleshooting]] page offers solutions to common problems users may encounter. Additionally, instructions for rolling back the system are included on this page.}}
+The troubleshooting page offers solutions to common problems users may encounter. Additionally, instructions for rolling back the system are included on this page.
 
-== Brand Guidelines ==
+## [Brand Guidelines](https://github.com/AeonDesktop/Project/wiki/Brand-Guidelines)
 
-{{Point here|[[File:Aeon-round-logo.png|48px|link={{FULLPAGENAME}}/BrandGuide|Brand Guidelines]]|The [[{{FULLPAGENAME}}/BrandGuide|Brand Guidelines]] page provides advice and guidance on how to use (or not use) the Aeon brand.}}
+The brand guidelines page provides advice and guidance on how to use (or not use) the Aeon brand.
 
-== Reporting Bugs ==
+## [Reporting Bugs](https://github.com/AeonDesktop/Project/wiki/Reporting-Bugs)
 
-{{Point here|[[File:Aeon_bug_icon.png|48px|link={{ns:4}}:Submitting bug reports|Reporting bugs]]|Please report bugs on the Aeon Bugzilla page. See [[{{ns:4}}:Submitting bug reports|Submitting Bug Reports]] for details on how to file bugs.}}
+Please report bugs on the Aeon [issues page](https://github.com/AeonDesktop/Project/issues).
 
-== Asking Questions ==
+See the [reporting bugs](https://github.com/AeonDesktop/Project/wiki/Reporting-Bugs) page for details on how to file proper bug reports.
 
-{{Point here|[[File:Aeon-question-mark-icon.png|48px|link={{ns:4}}:FAQ|Asking Questions]]|Drop by one of the chat rooms to discuss the project: [https://t.me/AeonDesktop Telegram], [https://matrix.to/#/#aeon:opensuse.org Matrix], [https://www.reddit.com/r/AeonDesktop/ Reddit]}}
+## Asking Questions
+
+Drop by one of the chat rooms to discuss the project: [Telegram](https://t.me/AeonDesktop), [Matrix](https://matrix.to/#/#aeon:opensuse.org), [Reddit](https://www.reddit.com/r/AeonDesktop), [Github discussions](https://github.com/AeonDesktop/Project/discussions)
