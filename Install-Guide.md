@@ -100,7 +100,7 @@ Fresh user accounts may optionally download software they need from the internet
 * [Text Editor](https://flathub.org/apps/org.gnome.TextEditor)
 * Any fonts and translations for your chosen system language.
 
-You may add/remove software at any time using GNOME Software.
+You may add/remove software at any time using [GNOME Software](https://en.opensuse.org/GNOME_Software).
 
 ### Congratulations
 
