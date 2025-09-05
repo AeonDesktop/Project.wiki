@@ -66,7 +66,7 @@ Aeon strongly focuses on stability, but if something goes wrong or a new update 
 
 If a new update causes problems, we strongly recommend that you simply rollback the system and wait a few days for the problem to be fixed.
 
-You can easily rollback using the [systemd-boot menu](https://github.com/AeonDesktop/Project/wiki/Troubleshooting#rollback-using-the-systemd-boot-menu) or from the [terminal](https://github.com/AeonDesktop/Project/wiki/Troubleshooting/_edit#rollback-using-the-terminal) using `transactional-update`.
+You can easily rollback using the [systemd-boot menu](https://github.com/AeonDesktop/Project/wiki/Troubleshooting#rollback-using-the-systemd-boot-menu) or from the [terminal](https://github.com/AeonDesktop/Project/wiki/Troubleshooting#rollback-using-the-terminal) using `transactional-update`.
 
 ### Rollback using the systemd-boot menu
 
