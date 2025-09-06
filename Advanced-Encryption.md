@@ -6,7 +6,7 @@ Incorrectly applying some changes discussed here can result in your system becom
 
 If you do not know what you are doing, it's best to ignore all the information on this page.
 
-***
+---
 
 ## General Recommendations
 
@@ -21,15 +21,16 @@ Therefore, only add more credentials if you are confident you can securely store
 Hardware-based credentials like TPM 2.0 and FIDO2 are secure, reliable, and convenient, <u>**but should only be used alongside at least one recovery key or passphrase.**</u>
 
 This is because hardware-based credentials are vulnerable to a number of hardware-specific risks:
-* Hardware can fail
-* FIDO2 keys can be lost
-* TPM measurements can become mismatched after certain updates
+
+- Hardware can fail
+- FIDO2 keys can be lost
+- TPM measurements can become mismatched after certain updates
 
 Also, many tools, including Aeon's installer and `systemd-cryptenroll`, expect a passphrase or recovery key and may prompt for it during security sensitive functions, such as during reinstallation or changing credentials.
 
 Therefore, <u>**make sure there is at least one key slot containing a recovery key or passphrase at all times.**</u>
 
-***
+---
 
 ## Key Slot Layout
 
@@ -45,17 +46,17 @@ user $ sudo systemd-cryptenroll /dev/disk
 
 ### For installations using [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode)
 
-* Key Slot 0: Empty (was used for temporary credentials during Installation)
-* Key Slot 1: TPM 2.0 Key
-* Key Slot 2: Recovery Key
+- Key Slot 0: Empty (was used for temporary credentials during Installation)
+- Key Slot 1: TPM 2.0 Key
+- Key Slot 2: Recovery Key
 
 ### For installations using [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode)
 
-* Key Slot 0: Empty (was used for temporary credentials during Installation)
-* Key Slot 1: Passphrase
-* Key Slot 2: Recovery Key
+- Key Slot 0: Empty (was used for temporary credentials during Installation)
+- Key Slot 1: Passphrase
+- Key Slot 2: Recovery Key
 
-***
+---
 
 ## Complete re-enrollment of TPM2
 
@@ -93,7 +94,7 @@ user $ sudo PIN=key sdbootutil enroll --method=tpm2
 
 <u>**This should only be used for debugging and testing purposes as bash history will leave your recovery key visible in plain text.**</u>
 
-***
+---
 
 ## Adding additional credentials
 
