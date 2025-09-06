@@ -3,10 +3,11 @@
 Aeon utilizes full disk encryption (FDE), which protects your data if your device is lost, stolen, or booted into an alternate operating system.
 
 Depending on your hardware, Aeon's encryption will be set up in one of two modes:
+
 1. [Default Mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode): Includes strong system integrity checks and automatically unlocks your encrypted disk partition.
 2. [Fallback Mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode): Requires a passphrase to unlock the encrypted disk partition, and has weaker or no system integrity checks.
 
-***
+---
 
 ## Recommended Hardware
 
@@ -14,15 +15,16 @@ For Installation with **[Default Mode](https://github.com/AeonDesktop/Project/wi
 
 If Aeon doesn't detect the recommended hardware, a notification will appear informing you that encryption is being set up in **[Fallback Mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode)**.
 
-***
+---
 
 ## Default Mode
 
 In this mode, Aeon measures the following aspects of your system's integrity and stores those measurements in your device's TPM.
-* Secure Boot state (enabled or disabled)
-* Partition Table
-* Boot loader and drivers
-* Kernel and initrd (including kernel cmdline parameters)
+
+- Secure Boot state (enabled or disabled)
+- Partition Table
+- Boot loader and drivers
+- Kernel and initrd (including kernel cmdline parameters)
 These measurements will automatically update when the system updates.
 
 On boot, the system compares it's current state to the measurements stored in the TPM.
@@ -40,14 +42,16 @@ NOTE: The keyboard layout used when entering the recovery key is typically the [
 If you were prompted for the recovery key, only enter it if you can explain why the TPM measurements are mismatched.
 
 Why the measurements might be mismatched:
-* The Secure Boot state was changed
-* Intentional changes were manually made to the boot loader, kernel or initrd
+
+- The Secure Boot state was changed
+- Intentional changes were manually made to the boot loader, kernel or initrd
 
 If you cannot explain why the TPM measurements are mismatched, you should examine the measured aspects of your system for signs of tampering before entering the recovery key.
 
 Commonly changed aspects to check first:
-* Changes to the Secure Boot state
-* Changes to the kernel cmdline parameters
+
+- Changes to the Secure Boot state
+- Changes to the kernel cmdline parameters
 
 ### Remeasuring Boot Integrity
 
@@ -77,7 +81,7 @@ user $ sudo PIN=key sdbootutil update-predictions
 
 For full TPM re-enrollment visit the [re-enrollment page](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption#complete-re-enrollment-of-tpm2).
 
-----
+---
 
 ## Fallback Mode
 
@@ -91,7 +95,7 @@ You will also be provided a recovery key in case the passphrase is forgotten.
 
 If you forget the passphrase you set, a new one can be created. You can find the instructions [here](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption#adding-additional-credentials).
 
-***
+---
 
 ## FAQ
 
@@ -117,7 +121,7 @@ As [Fallback Mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallba
 
 Disabling Secure Boot in fallback mode leaves your system vulnerable to tampering, including attacks which may capture your passphrase when entered.
 
-***
+---
 
 ## Advanced Topics
 
