@@ -1,6 +1,6 @@
 This page describes known issues on Aeon and their solutions.
 
-***
+---
 
 ## Always prompted for Recovery Key on boot
 
@@ -56,7 +56,7 @@ user $ sudo sdbootutil --ask-pin update-predictions
 
 If you choose to reset the TPM you will need to re-enroll it. See [here](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption#complete-re-enrollment-of-tpm2).
 
-***
+---
 
 ## Rollback
 
@@ -98,7 +98,7 @@ You can now rollback to a specific snapshot like so:
 user $ sudo transactional-update rollback $NUM
 ```
 
-***
+---
 
 ## Set hostname
 
@@ -110,7 +110,7 @@ user $ sudo hostnamectl set-hostname <new name>
 
 Reboot for the change to take effect.
 
-***
+---
 
 ## Add extra keyboard layouts
 
@@ -128,7 +128,7 @@ NOTE: Japanese requires a lot of heavy packages. In particular, the "ibus-mozc" 
 user $ sudo transactional-update pkg install ibus-mozc
 ```
 
-***
+---
 
 ## Steam flatpak opens, but can't start games
 
@@ -138,7 +138,7 @@ In case you run into this issue, where Steam opens, but games are not launching 
 user $ flatpak permission-set background background com.valvesoftware.Steam yes
 ```
 
-***
+---
 
 ## Changing the kernel cmdline (boot)
 
