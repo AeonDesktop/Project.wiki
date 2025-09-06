@@ -1,18 +1,20 @@
 ## Order of preference
 
 Software installation is recommended in the following order:
-* Flatpak
-* User Distrobox
-* Root Distrobox
-* Transactional Update
 
-***
+- Flatpak
+- User Distrobox
+- Root Distrobox
+- Local Binaries
+- Transactional Update
+
+---
 
 ## Flatpak & Flathub
 
 [Flatpaks](https://en.opensuse.org/Flatpak) are the preferred app installation method on Aeon. Flatpak and the [Flathub store](https://flathub.org/) are enabled by default and can be installed from [GNOME Software](https://en.opensuse.org/GNOME_Software) or the [command line](https://en.opensuse.org/Flatpak#Usage).
 
-***
+---
 
 ## Distrobox
 
@@ -34,7 +36,31 @@ Learn more about Distrobox from their [website](https://distrobox.it/) and openS
 
 In most situations, [user Distrobox](https://github.com/AeonDesktop/Project/wiki/Software-Installation#user-distrobox) is recommended, but if needed, Distrobox features a "real root" mode for specialized use cases. Learn more about the "real root" Distrobox feature in the [its documentation](https://distrobox.it/useful_tips/#run-the-container-with-real-root).
 
-***
+---
+
+## Local Binaries
+
+If you want to use a binary, you may move it to one of two places.
+
+> Prior to moving the file make sure that it's permissions are set to executable.
+> ```
+> user $ chmod +x /path/to/binary
+> ```
+> Or you can right click the binary file inside the file manager and enable "Executable as Program" inside "Properties".
+
+Your options on where to place the binary are as follows.
+
+**/home/USER/.local/bin**
+
+This will allow the binary to be executed but only in that specific user account.
+
+If you want the ability to execute the binary system wide outside of the user account.
+
+**/usr/local/bin**
+
+Unless you know exactly what you are doing installing system wide is not recommended especially if you only use one user account. 
+
+---
 
 ## Transactional Update
 
@@ -51,10 +77,11 @@ NOTE: Remember to reboot after the command is finished to see the changes!
 Most of the time, you should not use these commands interactively.
 
 Commands for `transactional-update` are listed below.
-* `sudo transactional-update pkg install package_name` install an RPM package
-* `sudo transactional-update pkg remove package_name` remove an RPM package
-* `sudo transactional-update dup` perform a system update to the next release. In most cases, this is unneeded, as Aeon automatically updates with the `transactional-update.service` [systemd](https://en.opensuse.org/Systemd) service.
-* `sudo transactional-update shell` open a shell of the next snapshot (you can use `zypper` commands inside the shell). **This should only be used for debugging purposes**. Bug reports that are only reproducible by using `transactional-update shell` are likely to be closed as WONTFIX.
+
+- `sudo transactional-update pkg install package_name` install an RPM package
+- `sudo transactional-update pkg remove package_name` remove an RPM package
+- `sudo transactional-update dup` perform a system update to the next release. In most cases, this is unneeded, as Aeon automatically updates with the `transactional-update.service` [systemd](https://en.opensuse.org/Systemd) service.
+- `sudo transactional-update shell` open a shell of the next snapshot (you can use `zypper` commands inside the shell). **This should only be used for debugging purposes**. Bug reports that are only reproducible by using `transactional-update shell` are likely to be closed as WONTFIX.
 
 ### Automatic Updates
 
@@ -63,10 +90,11 @@ Aeon will attempt to automatically update using the `transactional-update.servic
 Updates are installed into a new snapshot and take effect when the device is rebooted.
 
 Some of the reasons why an update may be missed include: 
-* the device was powered off
-* the internet connection was unavailable
-* the laptop was disconnected from AC
-* the new snapshot was automatically deleted by the inbuilt health checker
+
+- the device was powered off
+- the internet connection was unavailable
+- the laptop was disconnected from AC
+- the new snapshot was automatically deleted by the inbuilt health checker
 
 You can track the service using `journalctl`:
 
@@ -79,6 +107,7 @@ You can use `journalctl` command with the `-f` flag to tail the logs in real tim
 ```
 user $ sudo journalctl -u transactional-update.service -f
 ```
+
 ### About Snapshots and Boot Behavior
 
 Each `transactional-update` command creates a separate, self-contained snapshot that includes the changes requested from the previously ran `transactional-update` command.
