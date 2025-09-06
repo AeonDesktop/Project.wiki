@@ -42,7 +42,7 @@ In most situations, [user Distrobox](https://github.com/AeonDesktop/Project/wiki
 
 If you want to use a binary, you may move it to one of two places.
 
-> Prior to moving the file make sure that it's permissions are set to executable.
+> Prior to moving the binary make sure that it's permissions are set to executable.
 > ```
 > user $ chmod +x /path/to/binary
 > ```
