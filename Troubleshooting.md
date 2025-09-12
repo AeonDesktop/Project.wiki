@@ -112,6 +112,12 @@ Reboot for the change to take effect.
 
 ---
 
+## Accessing TTY
+
+If you need access to TTY you can access it with `CTRL + ALT + F6` or depending on your device `CTRL + ALT + FN + F6`
+
+---
+
 ## Add extra keyboard layouts
 
 *Editors Note: I can't tell if some of these commands modify the underlying OS see [here](https://github.com/AeonDesktop/Project/wiki/Software-Installation#transactional-update), if they do please leave a note that doing so is unsupported! Otherwise delete this note.*
