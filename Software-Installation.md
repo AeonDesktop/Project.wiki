@@ -40,7 +40,7 @@ In most situations, [user Distrobox](https://github.com/AeonDesktop/Project/wiki
 
 ## Local Binaries
 
-If you want to use a binary, you may move it to one of two places.
+If you want to use a binary that you've downloaded or compiled, you may move it to one of two places, then you can execute it from the terminal.
 
 > Prior to moving the binary make sure that it's permissions are set to executable.
 > ```console
