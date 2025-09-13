@@ -24,8 +24,8 @@ Aeon uses [Distrobox](https://en.opensuse.org/Distrobox), with [Podman](https://
 
 You can enter a Tumbleweed Distrobox by running:
 
-```
-user $ distrobox enter
+```console
+Aeon@localhost:~> distrobox enter
 ```
 
 For those who want GUI apps from Distrobox containers to integrate with the desktop, you can use the [distrobox-export](https://distrobox.it/usage/distrobox-export/) command.
@@ -43,14 +43,14 @@ In most situations, [user Distrobox](https://github.com/AeonDesktop/Project/wiki
 If you want to use a binary, you may move it to one of two places.
 
 > Prior to moving the binary make sure that it's permissions are set to executable.
-> ```
-> user $ chmod +x /path/to/binary
+> ```console
+> Aeon@localhost:~> chmod +x /path/to/binary
 > ```
 > Or you can right click the binary file inside the file manager and enable "Executable as Program" inside "Properties".
 
 Your options on where to place the binary are as follows.
 
-**/home/USER/.local/bin**
+**/home/$USER/.local/bin**
 
 This will allow the binary to be executed but only in that specific user account.
 
@@ -64,7 +64,7 @@ Unless you know exactly what you are doing installing system wide is not recomme
 
 ## Transactional Update
 
-NOTE: Aeon's underlying OS is deliberately minimal and <u>**not intended to be modified. Modifying it is unsupported**</u>, and if you choose to do so, you will <u>**not**</u> receive any support.
+NOTE: Aeon's underlying OS is deliberately minimal and <ins>**not intended to be modified. Modifying it is unsupported**</ins>, and if you choose to do so, you will <ins>**not**</ins> receive any support.
 
 If necessary, you can modify the underlying OS to install drivers, kernel modules, or certain VPN services.
 
@@ -98,14 +98,14 @@ Some of the reasons why an update may be missed include:
 
 You can track the service using `journalctl`:
 
-```
-user $ sudo journalctl -u transactional-update.service
+```console
+Aeon@localhost:~> sudo journalctl -u transactional-update.service
 ```
 
 You can use `journalctl` command with the `-f` flag to tail the logs in real time.
 
-```
-user $ sudo journalctl -u transactional-update.service -f
+```console
+Aeon@localhost:~> sudo journalctl -u transactional-update.service -f
 ```
 
 ### About Snapshots and Boot Behavior
@@ -118,9 +118,13 @@ If you run multiple commands before rebooting, only the snapshot from the final 
 
 Example:
 
-```
-user $ sudo transactional-update pkg install package_1
-user $ sudo transactional-update pkg install package_2
+```console
+Aeon@localhost:~> sudo transactional-update pkg install package_1
+transactional-update x.x.x started
+...
+Aeon@localhost:~> sudo transactional-update pkg install package_2
+transactional-update x.x.x started
+...
 ```
 
 Once you reboot your device, only package_2 will be installed. The changes from the first command (package_1) **won't** take effect.
@@ -133,20 +137,20 @@ You may wish to ignore this while using `transactional-update` interactively, an
 
 For this, use:
 
-```
-user $ sudo transactional-update --continue
+```console
+Aeon@localhost:~> sudo transactional-update --continue
 ```
 
 Example:
 
-```
-user $ sudo transactional-update pkg install package_1
+```console
+Aeon@localhost:~> sudo transactional-update pkg install package_1
 ```
 
 Followed by:
 
-```
-user $ sudo transactional-update --continue pkg install package_2
+```console
+Aeon@localhost:~> sudo transactional-update --continue pkg install package_2
 ```
 
 However if problems occur, there is no additional complexity for figuring out whether it was **package_1** or **package_2** that broke anything, as users will need to rollback to the snapshot before **package_1** was installed to return to the last known good state.
