@@ -31,7 +31,7 @@ On boot, the system compares it's current state to the measurements stored in th
 
 If the measurements match, the encrypted disk partition unlocks automatically and the system boots.
 
-If the measurements are mismatched, you will be asked for your recovery key, <u>**if this happens, it's possible your system was tampered with**</u>.
+If the measurements are mismatched, you will be asked for your recovery key, <ins>**if this happens, it's possible your system was tampered with**</ins>.
 
 ### Recovery Key
 
@@ -59,25 +59,25 @@ Manually remeasuring boot integrity should only be done if you can explain why y
 
 Usually its as simple as running:
 
-```
-user $ sudo sdbootutil update-predictions
+```console
+Aeon@localhost:~> sudo sdbootutil update-predictions
 ```
 
 Sometimes your recovery key is needed:
 
-```
-user $ sudo sdbootutil --ask-pin update-predictions
+```console
+Aeon@localhost:~> sudo sdbootutil --ask-pin update-predictions
 ```
 
 NOTE: When entering the recovery key, it will not be visible. Entering the wrong key will result in an error. If you enter the wrong key too many times, your TPM may lock you out for an unknown amount of time, as the timeout duration is determined by your hardware.
 
 You can optionally use:
 
-```
-user $ sudo PIN=key sdbootutil update-predictions
+```console
+Aeon@localhost:~> sudo PIN=$KEY sdbootutil update-predictions
 ```
 
-<u>**This should only be used for debugging and testing purposes as bash history will leave your recovery key visible in plain text.**</u>
+<ins>**This should only be used for debugging and testing purposes as bash history will leave your recovery key visible in plain text.**</ins>
 
 For full TPM re-enrollment visit the [re-enrollment page](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption#complete-re-enrollment-of-tpm2).
 
