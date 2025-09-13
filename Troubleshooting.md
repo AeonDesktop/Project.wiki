@@ -86,10 +86,10 @@ If you wish to rollback to the last working snapshot use:
 sudo transactional-update rollback last
 ```
 
-If you wish to rollback to a specific snapshot, you can exceptionally use `snapper` to list all available snapshots:
+If you wish to rollback to a specific snapshot, you can use `sdbootutil list-snapshots` to list all available snapshots:
 
 ```
-user $ sudo snapper list
+user $ sudo sdbootutil list-snapshots
 ```
 
 You can now rollback to a specific snapshot like so:
