@@ -43,7 +43,7 @@ We recommend using [Impression](https://flathub.org/apps/io.gitlab.adhami3310.Im
 
 Writing the image using `dd` is also supported.
 
-```
+```console
 xzcat Aeon-Installer.x86_64.raw.xz | sudo dd bs=4M of=/dev/sdX iflag=fullblock oflag=direct status=progress; sync
 ```
 
