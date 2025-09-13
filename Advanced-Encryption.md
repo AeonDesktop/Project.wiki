@@ -158,14 +158,18 @@ Instructions for [default mode](https://github.com/AeonDesktop/Project/wiki/Encr
 
 Before:
 
-```
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto
+```console
+Aeon@localhost:~> cat /etc/crypttab
+...
+aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes
 ```
 
 After:
 
-```
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto,fido2-device=auto
+```console
+Aeon@localhost:~> cat /etc/crypttab
+...
+aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes,fido2-device=auto
 ```
 
 Rebuild initrd:
@@ -178,13 +182,17 @@ Instructions for [fallback mode](https://github.com/AeonDesktop/Project/wiki/Enc
 
 Before:
 
-```
+```console
+Aeon@localhost:~> cat /etc/crypttab
+...
 aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach
 ```
 
 After:
 
-```
+```console
+Aeon@localhost:~> cat /etc/crypttab
+...
 aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,fido2-device=auto
 ```
 
