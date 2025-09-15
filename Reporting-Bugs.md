@@ -5,7 +5,7 @@ This page will explain how to properly report bugs, and find log files that migh
 
 ---
 
-## Non-Advanced Users
+## Creating High Quality Bug Reports
 
 The section is meant to help users who don't know how to report a bug, or where to start gathering information for a bug report.
 
@@ -13,17 +13,21 @@ The section is meant to help users who don't know how to report a bug, or where 
 
 ### Making sure it's a bug with Aeon
 
-If you come across a bug try to look online to see if it's happening on other Linux distributions and not just Aeon. 
+If you come across a bug, try to look online to see if it's happening on other Linux distributions and not just Aeon. 
 
 Once you determine the bug happens across multiple Linux distributions the likely hood of the bug being related to Aeon is low, and you should report the bug to the maintainers of the component you are having issues with.
 
-If you cannot find information about the bug online to try determine if the bug is related to Aeon on your own the verbose section might be helpful for this.
+If you cannot find information about the bug online to try determine if the bug is related to Aeon on your own.
 
-If you can't figure out if the bug is related to Aeon or not feel free to open an issue and someone will determine if it's an Aeon issue.
+If you are having trouble figuring out if the bug is related to Aeon or not feel free to open an issue, and someone will determine if it's Aeon related.
+
+> If your issue is something unsupported by Aeon (like NVIDIA drivers) it's highly likely it will be closed.
 
 ### Opening an issue
 
-When opening a new issue try to provide as much information as you can about the bug. High quality bug reports usually get fixed faster since there is more information to work with.
+Before opening a new issue, look at the current issues to see if anyone has already reported what you are experiencing. **If your issue is a duplicate of an existing one your issue will be closed.**
+
+When opening a new issue try to provide as much information as you can about the bug and your system. High quality bug reports usually get fixed faster since there is more information to work with.
 
 If you can, try to understand where the bug happens exactly and how to replicate it as that information is very useful.
 
@@ -52,7 +56,7 @@ Only provide the log corresponding to the component you are having an issue with
 
 If you are having issues with the installer there will be a file named "tik.log" inside the installer USB's "IGNITION" partition, this file will be required when reporting a bug related to installing Aeon.
 
-#### Viewing verbose outputs
+#### Gathering verbose outputs
 
 Providing verbose outputs can be helpful for figuring out what wrong.
 
@@ -70,5 +74,3 @@ Aeon@localhost:~> flatpak update --verbose
 ```
 
 This example is true a lot of tools and all work in a similar fashion with slight differences here and there.
-
-## Advanced Users
