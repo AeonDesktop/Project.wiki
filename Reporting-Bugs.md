@@ -22,7 +22,9 @@ If you are having trouble figuring out if the bug is related to Aeon or not feel
 
 ### Opening an issue
 
-Before opening a new issue, look at the current issues to see if anyone has already reported what you are experiencing. **If your issue is a duplicate of an existing one your issue will be closed.**
+To open a new issue you can so do [here](https://github.com/AeonDesktop/Project/issues/new).
+
+Before opening a new issue, look at the [current issues](https://github.com/AeonDesktop/Project/issues) to see if anyone has already reported what you are experiencing. **If your issue is a duplicate of an existing one your issue will be closed.**
 
 When opening a new issue try to provide as much information as you can about the bug and your system. High quality bug reports usually get fixed faster since there is more information to work with.
 
