@@ -1,7 +1,4 @@
-# THIS PAGE IS STILL BEING WORK ON!!
-
-
-This page will explain how to properly report bugs, and find log files that might be needed / asked for when fixing issues.
+This page will explain how to properly report bugs, and find information that might be needed / asked for when fixing issues.
 
 ---
 
@@ -21,7 +18,7 @@ If you cannot find information about the bug online to try determine if the bug 
 
 If you are having trouble figuring out if the bug is related to Aeon or not feel free to open an issue, and someone will determine if it's Aeon related.
 
-> If your issue is something unsupported by Aeon (like NVIDIA drivers) it's highly likely it will be closed.
+> If your issue is related to something unsupported by Aeon (like NVIDIA drivers) it's highly likely it will be closed.
 
 ### Opening an issue
 
@@ -50,7 +47,7 @@ alternatives.log  dump  krb5     snapper.log               updateTestcase-2025-0
 audit             gdm   pbl.log  speech-dispatcher         wpa_supplicant.log                  zypper.log-20250805.xz
 chrony            hp    private  transactional-update.log  YaST2                               zypper.log-20250813.xz
 ```
-Only provide the log corresponding to the component you are having an issue with. For example if you are having issues with updating Aeon, provide "transactional-update.log". Only provides extras if you are sure they can be of use or are asked for them. **Do not send everything in the folder**.
+Only provide the log corresponding to the component you are having an issue with. For example if you are having issues with updating Aeon, provide "transactional-update.log". Only provides extras if you are sure they can be of use or are asked for them. **Do not send everything in the directory**.
 
 #### Gathering information from the installer
 
@@ -101,3 +98,15 @@ An example:
 4. Rinse repeat
 
 As you can see this causes issues in the long term for fixing the bug because less users are providing information in favor of a workaround.
+
+---
+
+## Bugs on unsupported systems
+
+If you have done something unsupported to your system:
+
+- Install third party packages
+- Are running Aeon in a VM
+- Dualboot
+
+If you've done these to your system say so in the bug report, this will help determine if the problem is with stock Aeon or something with your set up.
