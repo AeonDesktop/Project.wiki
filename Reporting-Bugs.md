@@ -74,3 +74,30 @@ Aeon@localhost:~> flatpak update --verbose
 ```
 
 This example is true a lot of tools and all work in a similar fashion with slight differences here and there.
+
+### Viewing Journal Logs
+
+`journalctl` is a powerful tool allows you to view logs from various components of the system.
+
+To find the logs you need you can run:
+
+```console
+Aeon@localhost:~> journalctl --help
+```
+
+This will provide instructions for filtering so you can find exactly what you are looking for.
+
+---
+
+## The Workaround Problem
+
+If you find a bug and a workaround to the problem please do not spread information of the workaround, because this makes the bug take longer to fix.
+
+An example:
+
+1. User experiences bug
+2. User finds workaround
+3. User tells other users about the workaround and other users also start using the workaround and not reporting the bug or providing logs
+4. Rinse repeat
+
+As you can see this causes issues in the long term for fixing the bug because less users are providing information in favor of a workaround.
