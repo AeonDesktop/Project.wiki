@@ -74,7 +74,7 @@ Aeon@localhost:~> flatpak update --verbose
 
 This example is true a lot of tools and all work in a similar fashion with slight differences here and there.
 
-### Viewing Journal Logs
+#### Viewing Journal Logs
 
 `journalctl` is a powerful tool allows you to view logs from various components of the system.
 
