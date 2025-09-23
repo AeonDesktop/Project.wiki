@@ -22,7 +22,7 @@ If you are having trouble figuring out if the bug is related to Aeon or not feel
 
 ### Opening an issue
 
-To open a new issue you can so do [here](https://github.com/AeonDesktop/Project/issues/new).
+To open a new issue you can so do [here](https://github.com/AeonDesktop/Project/issues/new/choose).
 
 Before opening a new issue, look at the [current issues](https://github.com/AeonDesktop/Project/issues) to see if anyone has already reported what you are experiencing. **If your issue is a duplicate of an existing one your issue will be closed.**
 
