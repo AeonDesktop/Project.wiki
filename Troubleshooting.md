@@ -80,19 +80,13 @@ Aeon@localhost:~> sudo transactional-update rollback
 
 ### Rollback using the Terminal
 
-If you wish to rollback to the last working snapshot use:
-
-```console
-Aeon@localhost:~> sudo transactional-update rollback last
-```
-
-If you wish to rollback to a specific snapshot, you can use `sdbootutil list-snapshots` to list all available snapshots:
+If you wish to rollback using the terminal, you can use `sdbootutil list-snapshots` to list all available snapshots:
 
 ```console
 Aeon@localhost:~> sudo sdbootutil list-snapshots
 ```
 
-You can now rollback to a specific snapshot like so:
+You can now rollback a snapshot like so:
 
 ```console
 Aeon@localhost:~> sudo transactional-update rollback $NUM
