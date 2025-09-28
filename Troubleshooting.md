@@ -86,7 +86,7 @@ If you wish to rollback using the terminal, you can use `sdbootutil list-snapsho
 Aeon@localhost:~> sudo sdbootutil list-snapshots
 ```
 
-You can now rollback a snapshot like so:
+You can now rollback to a snapshot like so:
 
 ```console
 Aeon@localhost:~> sudo transactional-update rollback $NUM
