@@ -1,3 +1,5 @@
+<img width="400" alt="2" src="https://github.com/user-attachments/assets/dda50882-47a7-43f4-90a5-dc9e11b92840" />
+
 **[Aeon](https://aeondesktop.org)** is a desktop operating system you don't have to worry about.
 
 - **Focused:** Designed to provide a low-maintenance, minimal desktop experience, with little configuration.
