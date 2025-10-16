@@ -20,7 +20,7 @@ In order to install Aeon, there are 5 basic steps to follow:
 Aeon is a low-maintenance operating system for desktops and laptops. For installation you will need:
 
 - A desktop or laptop **that supports UEFI** (virtual machines are **not** supported)
-- A fast 16 GB or larger USB installation medium **(the installation GUI may not load on slower USB sticks)**
+- A fast 8 GB or larger USB installation medium **(the installation GUI may not load on slower USB sticks)**
 - For [full-disk encryption](https://github.com/AeonDesktop/Project/wiki/Encryption): A TPM 2.0 chipset with support for `PolicyAuthorizeNV` (default mode), **or** secure boot enabled in UEFI (fallback mode)
 
 ---
@@ -35,7 +35,7 @@ Go to https://aeondesktop.org and click the **Download** button.
 
 ### Write the Installer image to a USB stick
 
-After downloading the image you need to write it to a fast USB stick that is at least 16 GB in size.
+After downloading the image you need to write it to a fast USB stick that is at least 8 GB in size.
 
 > Optionally, larger USB 3.0 sticks are recommended to benefit from the Installers ability to [backup/restore user accounts from existing installations](https://github.com/AeonDesktop/Project/wiki/Install-Guide#optional-backup-existing-users).
 
