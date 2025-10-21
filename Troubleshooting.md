@@ -156,7 +156,7 @@ Depending on if you install with [default mode](https://github.com/AeonDesktop/P
 
 Default mode:
 ```console
-Aeon@localhost:~> sudo sdbootutil mkinitrd
+Aeon@localhost:~> sudo sdbootutil update-all-entries
 ```
 
 Fallback mode:
