@@ -163,3 +163,57 @@ Fallback mode:
 ```console
 Aeon@localhost:~> sudo transactional-update initrd
 ```
+
+---
+
+## Android USB tethering isn't working
+
+NOTE: By default the "rndis_host" module is blacklisted.
+
+```console
+Aeon@localhost:~> cat /usr/lib/modprobe.d/50-blacklist-rndis.conf
+# RNDIS is considered insecure (bsc#1205767, jsc#PED-5731)
+blacklist rndis_wlan
+blacklist usb_f_rndis
+blacklist rndis_host
+```
+
+If you need to enable tethering temporarily you can run:
+
+```console
+Aeon@localhost:~> sudo modprobe rndis_host
+Aeon@localhost:~> lsmod | grep rndis_host
+```
+If you get an output the module is enabled.
+
+To enable the module on every boot we cannot add it to "/etc/modules-load.d/" since it's blacklisted by default, we can workaround this with a systemd service.
+
+```console
+Aeon@localhost:~> sudo vim /etc/systemd/system/rndis_host.service
+```
+
+You can paste this in:
+
+```
+[Unit]
+Description=Load rndis_host module
+
+# We load rndis_host after systemd-modules-load.service to prevent any race conditions.
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/modprobe rndis_host
+
+[Install]
+WantedBy=multi-user.target
+```
+
+After you pasted in the service configuration run:
+
+```console
+Aeon@localhost:~> sudo systemctl daemon-reload
+Aeon@localhost:~> sudo systemctl enable rndis_host.service
+```
+
+Reboot your device.
