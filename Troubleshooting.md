@@ -217,3 +217,21 @@ Aeon@localhost:~> sudo systemctl enable rndis_host.service
 ```
 
 Reboot your device.
+
+---
+
+## transactional-update.service is failing
+
+If you have a battery powered device this happens because it wasn't plugged into AC power when the service ran. (For more information see: https://github.com/AeonDesktop/Project/discussions/4)
+
+To fix this you need to have your device plugged in when the service is run.
+
+NOTE: Some of you will prefer manually updating instead of timing when you need to plug your device into AC power, it's recommended to do this like so:
+
+```console
+Aeon@localhost:~> sudo transacional-update dup cleanup
+...
+transactional-update finished
+Aeon@localhost:~> sudo transactional-update --continue --non-interactive pkg in --force --recommends patterns-glibc-hwcaps-x86_64_v3
+```
+This is to prevent v3 libraries drift as Aeon doesn't enable recommends.
