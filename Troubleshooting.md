@@ -235,3 +235,11 @@ transactional-update finished
 Aeon@localhost:~> sudo transactional-update --continue --non-interactive pkg in --force --recommends patterns-glibc-hwcaps-x86_64_v3
 ```
 This is to prevent v3 libraries drift as Aeon doesn't enable recommends.
+
+---
+
+## Slow boot / Stuck on boot
+
+If you get stuck on a boot screen or randomly experience slow boot times it's almost always because SELinux relabeling.
+
+This happens when an update includes something with SELinux related, **this isn't an error!** Give your device as much time as it needs to finish the relabeling which is usually a few minutes at most.
