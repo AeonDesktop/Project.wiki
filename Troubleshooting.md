@@ -229,7 +229,7 @@ To fix this you need to have your device plugged in when the service is run.
 NOTE: Some of you will prefer manually updating instead of timing when you need to plug your device into AC power, it's recommended to do this like so:
 
 ```console
-Aeon@localhost:~> sudo transacional-update dup cleanup
+Aeon@localhost:~> sudo transactional-update dup cleanup
 ...
 transactional-update finished
 Aeon@localhost:~> sudo transactional-update --continue --non-interactive pkg in --force --recommends patterns-glibc-hwcaps-x86_64_v3
