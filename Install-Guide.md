@@ -114,6 +114,8 @@ Fresh user accounts may optionally download software they need from the internet
 - [Mozilla Firefox](https://flathub.org/apps/org.mozilla.firefox)
 - [Calculator](https://flathub.org/apps/org.gnome.Calculator)
 - [Text Editor](https://flathub.org/apps/org.gnome.TextEditor)
+- [Ptyxis](https://flathub.org/en/apps/app.devsuite.Ptyxis)
+- [Refine](https://flathub.org/en/apps/page.tesk.Refine)
 - Any fonts and translations for your chosen system language.
 
 You may add/remove software at any time using [GNOME Software](https://en.opensuse.org/GNOME_Software).
