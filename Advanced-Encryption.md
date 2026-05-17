@@ -1,4 +1,4 @@
-> Throughout this page all examples using `/dev/disk` should be replaced with the correct storage device name of your systems LUKS partition.
+> Throughout this page all examples using `/dev/disk`**disk** should be replaced with the correct storage device name of your systems LUKS partition.
 >
 > You can find your correct storage device and partition like so (Keep in mind your output might look slightly different to the example shown)
 > ```console
