@@ -39,9 +39,9 @@ After downloading the image you need to write it to a fast USB stick that is at 
 
 > Optionally, larger USB 3.0 sticks are recommended to benefit from the Installers ability to [backup/restore user accounts from existing installations](https://github.com/AeonDesktop/Project/wiki/Install-Guide#optional-backup-existing-users).
 
-We recommend using [Impression](https://flathub.org/apps/io.gitlab.adhami3310.Impression) on Linux and [Rufus](https://rufus.ie/) on Windows for writing the image to the USB stick. Any disk image writer that does not alter the image should also work.
+We recommend using [Rufus](https://rufus.ie/) on Windows for writing the image to the USB stick. Any disk image writer that does not alter the image should also work.
 
-Writing the image using `dd` is also supported.
+On Linux, writing the image using `dd` is also supported.
 
 ```console
 xzcat Aeon-Installer.x86_64.raw.xz | sudo dd bs=4M of=/dev/sdX iflag=fullblock oflag=direct status=progress; sync
