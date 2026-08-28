@@ -41,6 +41,10 @@ After downloading the image you need to write it to a fast USB stick that is at 
 
 We recommend using [Rufus](https://rufus.ie/) on Windows for writing the image to the USB stick. Any disk image writer that does not alter the image should also work.
 
+<!--
+TODO Please add MacOS instructions for writing the image to an USB stick> 
+-->
+
 On Linux, writing the image using `dd` is also supported.
 
 ```console
