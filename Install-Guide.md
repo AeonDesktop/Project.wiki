@@ -53,7 +53,7 @@ xzcat Aeon-Installer.x86_64.raw.xz | sudo dd bs=4M of=/dev/sdX iflag=fullblock o
 
 ### Boot from the Installer USB stick
 
-The Aeon Installer should work on any x86_64 device with a UEFI BIOS. It's recommend that Secure Boot is enabled.
+The Aeon Installer should work on any x86_64 device with a UEFI BIOS. It's recommended that Secure Boot is enabled.
 
 With the USB stick in the device, reboot it and press the boot manager key. This is normally `F12`, `F10`, or `F9`.
 
