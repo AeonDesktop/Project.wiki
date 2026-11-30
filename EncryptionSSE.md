@@ -24,7 +24,7 @@ Regardless of mode selected at installation time, it can be easily and securely 
 
 ## Recommended Hardware
 
-Aeon recommends that SecureBoot is enabled. If Aeon does not detect the Secure Boot, a notification will appear before installation informing you that it is recommended.
+Aeon recommends that SecureBoot is enabled. If Aeon does not detect Secure Boot, a notification will appear before installation informing you that it is recommended.
 
 ---
 
