@@ -13,9 +13,10 @@ Depending on your choice at installation time, Aeon's encryption will be set up 
 ## Recommended Mode
 
 Aeon's installer will present the user with a choice of modes.
-If a FIDO2 key is detected, High will be preselected.
-Else Medium will be preselected.
-Low/None should only be selected if you want an insecure system.
+
+* If a FIDO2 key is detected, High will be preselected.
+* Else Medium will be preselected.
+* Low/None should only be selected if you want an insecure system.
 
 Regardless of mode selected at installation time, it can be easily and securely changed post installation.
 
