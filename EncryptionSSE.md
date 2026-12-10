@@ -12,19 +12,13 @@ Depending on your choice at installation time, Aeon's encryption will be set up 
 
 ## Recommended Mode
 
-Aeon's installer will present the user with a choice of modes.
+Aeon's developers recommend the following
 
-* If a FIDO2 key is detected, High will be preselected.
-* Else Medium will be preselected.
-* Low/None should only be selected if you want an insecure system.
+* If you can, own a FIDO2 key and use the available High mode
+* Else Medium should be considered a sufficient default
+* Low/None should only be selected if you want an insecure system
 
 Regardless of mode selected at installation time, it can be easily and securely changed post installation.
-
----
-
-## Recommended Hardware
-
-Aeon recommends that SecureBoot is enabled. If Aeon does not detect Secure Boot, a notification will appear before installation informing you that it is recommended.
 
 ---
 
@@ -40,8 +34,17 @@ You should only be prompted for the recovery key in the following cases
 
 ---
 
+## Changing Encryption Mode with aeon-crypt
+
+To change your Encryption Mode, run the following command
+
+```console
+sudo aeon-crypt
+```
+It will run through a wizard to change your Aeon system to the available Encryption Modes
+
+---
+
 ## Legacy Aeon Encryption
 
-Aeon used to use TPM based encryption. For users who installed before December 2026 they need to move to the new Encryption modes using the following steps
-
-**Instructions to be written here**
+Aeon used to use TPM based encryption. For users who installed before December 2026 they need to select their new Encryption Mode using aeon-crypt as described above
