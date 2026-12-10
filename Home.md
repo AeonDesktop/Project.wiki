@@ -29,7 +29,7 @@ The encryption page explains how full disk encryption on Aeon is configured for 
 
 ## [Advanced Encryption](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption)
 
-The advanced encryption page includes information for re-enrolling the TPM2, adding and removing passphrases, recovery keys and FIDO2 tokens.
+The advanced encryption page includes information for manually adding and removing passphrases, recovery keys and FIDO2 tokens.
 
 ---
 
