@@ -39,7 +39,7 @@ You should only be prompted for the recovery key in the following cases
 To change your Encryption Mode, run the following command
 
 ```console
-sudo aeon-crypt
+Aeon@localhost:~> sudo aeon-crypt
 ```
 It will run through a wizard to change your Aeon system to the available Encryption Modes
 
