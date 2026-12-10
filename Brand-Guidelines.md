@@ -37,7 +37,7 @@ Aeon should not be used with any other prefix or suffix, such as:
 
 - *Aeon Linux* The Linux kernel is traditionally a multi-role kernel used by Servers, Desktops, and other devices. This can cause confusion as Aeon is focused on being a Desktop Operating System.
 
-- *openSUSE Aeon* Aeon should **not** be referred to as *openSUSE Aeon* out of respect for [SUSE's request to reduce the dilution of the SUSE Brand](https://media.ccc.de/v/4411-we-re-all-grown-up-opensuse-is-not-suse).
+- *openSUSE Aeon* Aeon should **not** be referred to as *openSUSE Aeon* out of respect for [SUSE's request to reduce the dilution of the SUSE Brand](https://media.ccc.de/v/4411-we-re-all-grown-up-opensuse-is-not-suse) and the fact that Aeon is not governed by the openSUSE Project.
 
 ## General Guidelines for Using the Aeon Marks
 
@@ -66,7 +66,7 @@ They may combine their own name/trademark with one of the following Aeon Mark ta
 
 ### Contact Information
 
-For any questions, assistance or requests for permission, please contact [rbrown@opensuse.org](mailto:rbrown@opensuse.org).
+For any questions, assistance or requests for permission, please contact [rbrown@suse.com](mailto:rbrown@suse.com).
 
 ## Appendix
 
