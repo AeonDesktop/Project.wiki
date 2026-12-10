@@ -2,62 +2,6 @@ This page describes known issues on Aeon and their solutions.
 
 ---
 
-## Always prompted for Recovery Key on boot
-
-This is likely because your system state is mismatched from the measurements stored in the TPM. See the [encryption guide](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode) for more details.
-
-Once the reason for the measurements being mismatched is understood, you may [remeasure boot integrity](https://github.com/AeonDesktop/Project/wiki/Encryption#remeasuring-boot-integrity).
-
-### Remeasuring Boot Integrity
-
-Manually remeasuring boot integrity should only be done if you can explain why your system requested the recovery key.
-
-Usually its as simple as running:
-
-```console
-Aeon@localhost:~> sudo sdbootutil update-predictions
-```
-
-Sometimes your recovery key is needed:
-
-```console
-Aeon@localhost:~> sudo sdbootutil --ask-pin update-predictions
-```
-
-NOTE: When entering the recovery key, it will not be visible. Entering the wrong key will result in an error. If you enter the wrong key too many times, your TPM may lock you out for an unknown amount of time, as the timeout duration is determined by your hardware.
-
-### Debugging issues with [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode) encryption
-
-If `sdbootutil update-predictions` or `sdbootutil --ask-pin update-predictions` commands don't work, more information can be gathered by adding `-v` or `-vv` to the commands.
-
-```console
-Aeon@localhost:~> sudo sdbootutil -v update-predictions
-
-Aeon@localhost:~> sudo sdbootutil -v --ask-pin update-predictions
-
-Aeon@localhost:~> sudo sdbootutil -vv update-predictions
-
-Aeon@localhost:~> sudo sdbootutil -vv --ask-pin update-predictions
-```
-
-This information will be required if you [file a bug report](https://github.com/AeonDesktop/Project/issues).
-
-### "Provided PIN Incorrect or TPM2 locked after too many retries"
-
-It's possible to lock the TPM by supplying the incorrect recovery key when remeasuring boot integrity. The exact behavior and duration of this lock depends on your hardware and cannot be bypassed by Aeon.
-
-In this case you will need to either wait or reset the TPM in your systems UEFI/BIOS.
-
-If you choose to wait, after the TPM lock timer is finished you will need to remeasure boot integrity.
-
-```console
-Aeon@localhost:~> sudo sdbootutil --ask-pin update-predictions
-```
-
-If you choose to reset the TPM you will need to re-enroll it. See [here](https://github.com/AeonDesktop/Project/wiki/Advanced-Encryption#complete-re-enrollment-of-tpm2).
-
----
-
 ## Rollback
 
 NOTE: <ins>**Do not use snapper for rollbacks!**</ins>
@@ -144,24 +88,14 @@ Aeon@localhost:~> flatpak permission-set background background com.valvesoftware
 
 ## Changing the kernel cmdline (boot)
 
-NOTE: If you change the kernel cmdline you will likely need to [remeasure boot integrity](https://github.com/AeonDesktop/Project/wiki/Encryption#remeasuring-boot-integrity) afterwards.
-
 Edit the file `/etc/kernel/cmdline`:
 
 ```console
 Aeon@localhost:~> sudo vim /etc/kernel/cmdline
 ```
 
-Depending on if you install with [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode) or [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode) run the appropriate command to update the initrd.
-
-Default mode:
 ```console
 Aeon@localhost:~> sudo sdbootutil update-all-entries
-```
-
-Fallback mode:
-```console
-Aeon@localhost:~> sudo transactional-update initrd
 ```
 
 ---
