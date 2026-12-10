@@ -30,13 +30,12 @@ Therefore, only add more credentials if you are confident you can securely store
 
 ### Always keep one Recovery Key or Passphrase
 
-Hardware-based credentials like TPM 2.0 and FIDO2 are secure, reliable, and convenient, <ins>**but should only be used alongside at least one recovery key or passphrase.**</ins>
+Hardware-based credentials like FIDO2 are secure, reliable, and convenient, <ins>**but should only be used alongside at least one recovery key or passphrase.**</ins>
 
 This is because hardware-based credentials are vulnerable to a number of hardware-specific risks:
 
 - Hardware can fail
 - FIDO2 keys can be lost
-- TPM measurements can become mismatched after certain updates
 
 Also, many tools, including Aeon's installer and `systemd-cryptenroll`, expect a passphrase or recovery key and may prompt for it during security sensitive functions, such as during reinstallation or changing credentials.
 
@@ -56,63 +55,13 @@ You can check the structure of your systems key slots by running:
 Aeon@localhost:~> sudo systemd-cryptenroll /dev/disk
 ```
 
-### For installations using [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode)
-
 - Key Slot 0: Empty (was used for temporary credentials during Installation)
-- Key Slot 1: TPM 2.0 Key
+- Key Slot 1: Keyfile, Passphrase or FIDO2 key depending on which [encryption mode](https://github.com/AeonDesktop/Project/wiki/Encryption#overview) was set
 - Key Slot 2: Recovery Key
-
-### For installations using [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode)
-
-- Key Slot 0: Empty (was used for temporary credentials during Installation)
-- Key Slot 1: Passphrase
-- Key Slot 2: Recovery Key
-
----
-
-## Complete re-enrollment of TPM2
-
-NOTE: This section is meant for installations using [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode), if you installed in [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode) everything in this section will be irrelevant for you.
-
-If your TPM2 has been reset/cleared, it's no longer usable for automatically unlocking the encrypted disk partition during boot, because the link to the operating system is missing. To re-enroll it, the entry must first be properly removed, including the policy.
-
-This command will un-enroll the old TPM2 entry:
-
-```console
-Aeon@localhost:~> sudo sdbootutil unenroll --method=tpm2
-```
-
-You may optionally check the key slots. Only **recovery** should be enrolled.
-
-```console
-Aeon@localhost:~> sudo systemd-cryptenroll /dev/disk
-SLOT TYPE
-   2 recovery
-```
-
-We now need re-enroll:
-
-```console
-Aeon@localhost:~> sudo sdbootutil --ask-pin enroll --method=tpm2
-```
-
-When prompted for the recovery key, enter the original recovery key you received during installation. If you enter a different key, the original key will be used to manually unlock the encrypted disk partition, but the new one will be used to remeasure boot integrity.
-
-You can optionally use:
-
-```console
-Aeon@localhost:~> sudo PIN=key sdbootutil enroll --method=tpm2
-```
-
-<ins>**This should only be used for debugging and testing purposes as bash history will leave your recovery key visible in plain text.**</ins>
 
 ---
 
 ## Adding additional credentials
-
-Adding additional credentials is mostly useful in [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode) to provide alternative methods for authenticating or as a precursor to removing credentials that are no longer of use.
-
-In [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode), the main purpose for adding additional credentials is to designate them as an alternative/replacement recovery key.
 
 ### Passphrase
 
@@ -138,6 +87,12 @@ Once generated, the new recovery key will appear with a corresponding QR code fo
 
 ### FIDO2 tokens
 
+If you are using the "Low/None" or "Medium" encryption modes, adding a FIDO2 token will have little practical effect as only "High" mode has the appropriate configuration. Set your system to "High" mode with aeon-crypt before adding any FIDO2 tokens:
+
+```console
+Aeon@localhost:~> sudo aeon-crypt
+```
+
 FIDO2 tokens that supports the "HMAC-Secret" extension can be used with Aeon.
 
 The following example would enroll a FIDO2 token to an encrypted LUKS2 block device.
@@ -145,63 +100,7 @@ The following example would enroll a FIDO2 token to an encrypted LUKS2 block dev
 ```console
 Aeon@localhost:~> sudo systemd-cryptenroll /dev/disk --fido2-device=auto
 ```
-
-In order to be used for unlocking the encrypted disk partition, you will need to modify `/etc/crypttab` adding the extra setting `,fido2-device=auto` then rebuild the initrd.
-
-```console
-Aeon@localhost:~> sudo vim /etc/crypttab
-```
-
-Make the file look like one of the following. Instructions vary depending on wether you installed in default mode or fallback mode:
-
-Instructions for [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode) installations.
-
-Before:
-
-```console
-Aeon@localhost:~> cat /etc/crypttab
-...
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes
-```
-
-After:
-
-```console
-Aeon@localhost:~> cat /etc/crypttab
-...
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes,fido2-device=auto
-```
-
-Rebuild initrd:
-
-```console
-Aeon@localhost:~> sudo sdbootutil mkinitrd
-```
-
-Instructions for [fallback mode](https://github.com/AeonDesktop/Project/wiki/Encryption#fallback-mode) installations.
-
-Before:
-
-```console
-Aeon@localhost:~> cat /etc/crypttab
-...
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach
-```
-
-After:
-
-```console
-Aeon@localhost:~> cat /etc/crypttab
-...
-aeon_root UUID=XXXX-XXXX-XXXX-XXXX-XXXX none x-initrd.attach,fido2-device=auto
-```
-
-Rebuild initrd:
-
-```console
-Aeon@localhost:~> sudo transactional-update initrd
-```
-
+ 
 ***
 
 ## Removing credentials
@@ -219,8 +118,6 @@ Where `$NUM` is the number of the key slot identified by:
 ```console
 Aeon@localhost:~> sudo systemd-cryptenroll /dev/disk
 ```
-
-In [default mode](https://github.com/AeonDesktop/Project/wiki/Encryption#default-mode), it's **strongly recommended** to wipe the TPM 2.0 key slot before the last recovery key, as a passphrase or recovery key is required to enroll new credentials.
 
 ***
 
@@ -242,4 +139,4 @@ The key slot number you wish to use can be identified with:
 Aeon@localhost:~> sudo systemd-cryptenroll /dev/disk
 ```
 
-This allows for advanced use cases like using a hardware FIDO2 key as a recovery key to avoid needing to type a long passphrase in the event of the boot chain security not being validated.
+This allows for advanced use cases like using a hardware FIDO2 key as a recovery key in the event of forgetting a password
