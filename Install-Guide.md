@@ -21,8 +21,7 @@ Aeon is a low-maintenance operating system for desktops and laptops. For install
 
 - A desktop or laptop **that supports UEFI** (virtual machines are **not** supported)
 - A fast 8 GB or larger USB installation medium **(the installation GUI may not load on slower USB sticks)**
-- For [full-disk encryption](https://github.com/AeonDesktop/Project/wiki/Encryption): A TPM 2.0 chipset with support for `PolicyAuthorizeNV` (default mode), **or** secure boot enabled in UEFI (fallback mode)
-
+- Secure Boot is strongly recommended
 ---
 
 ## Detailed steps
@@ -92,7 +91,7 @@ If existing users were backed up, they will be automatically restored.
 
 #### Finished Aeon Installation
 
-After installation is completed, a window with the recovery key and a QR code for it will appear. Write down or scan the recovery key and store it in a separate, secure location, as you may need it for decrypting your disk or [re-measuring boot integrity](https://github.com/AeonDesktop/Project/wiki/Encryption#re-measuring-boot-integrity).
+After installation is completed, a window with the recovery key and a QR code for it will appear. Write down or scan the recovery key and store it in a separate, secure location, as you may need it for decrypting your disk.
 
 Once complete, your device will reboot into your new Aeon installation.
 
